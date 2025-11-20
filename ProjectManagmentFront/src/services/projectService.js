@@ -1,0 +1,34 @@
+import axios from "axios";
+
+export const getProjects = async () => {
+  try {
+    const response = await axios.get(
+      "http://localhost:8080/ProjectManagement/project/projects"
+    );
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching projects:", error);
+    throw error;
+  }
+};
+
+export const createProject = (project, callback) => {
+  axios
+    .post(`http://localhost:8080/ProjectManagement/project/create`, project)
+    .then((res) => callback(null, res.data))
+    .catch((err) => callback(err.response.data || "Error creating project"));
+};
+
+export const updateProject = (project, callback) => {
+  axios
+    .put(`http://localhost:8080/ProjectManagement/project/update`, project)
+    .then((res) => callback(null, res.data))
+    .catch((err) => callback(err.response.data || "Error updating project"));
+};
+
+export const removeProject = (code, callback) => {
+  axios
+    .delete(`http://localhost:8080/ProjectManagement/project/remove/${code}`)
+    .then((res) => callback(null, res.data))
+    .catch((err) => callback(err.response.data || "Error deleting project"));
+};
